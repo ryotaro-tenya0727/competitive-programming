@@ -55,6 +55,7 @@ INF = 10**15
 dp = [INF] * LN
 dp[0] = 0
 
+# LN-1 回レベルアップしたいのでLN-1 回レベルアップするにはどれくらい体力消費するのかという観点
 for i in range(1, N):
     ndp = copy(dp)
     l, cost = p[i - 1]
