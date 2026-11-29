@@ -44,28 +44,28 @@ def ilist():
 
 
 N = int(input())
-p = [tuple(imap()) for i in range(N - 1)]
-LN, PN = imap()
+costs = [tuple(imap()) for i in range(N - 1)]
+LN, COSTN = imap()
 
 if LN > N:
     print(-1)
     exit()
+
 INF = 10**15
-
-dp = [INF] * LN
+dp = [INF for i in range(LN)]
 dp[0] = 0
+for i in range(N - 1):
+    l, cost = costs[i]
 
-# LN-1 回レベルアップしたいのでLN-1 回レベルアップするにはどれくらい体力消費するのかという観点
-for i in range(1, N):
     ndp = copy(dp)
-    l, cost = p[i - 1]
+    t = i + 1
 
-    for j in range(l, min(i + 1, LN)):
+    for j in range(l, min(t + 1, LN)):
+
         ndp[j] = min(dp[j], dp[j - 1] + cost)
-
     dp = ndp
 
-if dp[LN - 1] == INF:
+if dp[LN - 1] == 10**15:
     print(-1)
 else:
-    print(dp[LN - 1] + PN)
+    print(dp[LN - 1] + COSTN)
