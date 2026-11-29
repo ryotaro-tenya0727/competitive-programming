@@ -44,26 +44,23 @@ def ilist():
 
 
 N = int(input())
-
-p = [tuple(imap()) for _ in range(N - 1)]
+p = [tuple(imap()) for i in range(N - 1)]
 LN, PN = imap()
 
 if LN > N:
     print(-1)
     exit()
-
 INF = 10**15
+
 dp = [INF] * LN
 dp[0] = 0
 
-for i, (l, r) in enumerate(p, 1):
+for i in range(1, N):
+    ndp = copy(dp)
+    l, cost = p[i - 1]
 
-    # 戦わない場合
-    ndp = dp.copy()
-
-    # 戦う場合
-    for j in range(l, min(i, LN - 1) + 1):
-        ndp[j] = min(ndp[j], dp[j - 1] + r)
+    for j in range(l, min(i + 1, LN)):
+        ndp[j] = min(dp[j], dp[j - 1] + cost)
 
     dp = ndp
 
