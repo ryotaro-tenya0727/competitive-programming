@@ -44,24 +44,28 @@ def ilist():
 
 
 N = int(input())
-monsters = [tuple(imap()) for i in range(N - 1)]
+
+monsters = []
+
+for i in range(N - 1):
+    l, p = imap()
+    monsters.append((l, p))
+
 LN, PN = imap()
 
 if LN > N:
     print(-1)
     exit()
-INF = 10**15
-dp = [INF] * LN
+
+dp = [10**15 for i in range(LN)]
 dp[0] = 0
 for i in range(N - 1):
-    t = i + 1
     ndp = copy(dp)
+    t = i + 1
     l, p = monsters[i]
-    for j in range(l, min(t + 1, LN)):
+    for j in range(l, min(t, LN - 1) + 1):
         ndp[j] = min(ndp[j], dp[j - 1] + p)
+
     dp = ndp
 
-if dp[LN - 1] == INF:
-    print(-1)
-else:
-    print(dp[LN - 1] + PN)
+print(dp[LN - 1] + PN if dp[LN - 1] != 10**15 else -1)

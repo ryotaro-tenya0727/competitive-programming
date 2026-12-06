@@ -46,16 +46,12 @@ def ilist():
 N, K = imap()
 A = ilist()
 
-A = deque(sorted(a % K for a in A))
+dq = deque(sorted([a % K for a in A]))
 
-ans = K
-
-for _ in range(N):
-    # 現在の配置の差を記録
-    ans = min(ans, A[-1] - A[0])
-
-    # 最小値をK増やして末尾へ移動
-    x = A.popleft()
-    A.append(x + K)
+ans = dq[-1] - dq[0]
+for i in range(N):
+    s = dq.popleft()
+    dq.append(s + K)
+    ans = min(ans, dq[-1] - dq[0])
 
 print(ans)
