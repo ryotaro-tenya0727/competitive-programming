@@ -44,18 +44,14 @@ def ilist():
 
 
 A, B = imap()
-t = 2**1000
 
-p = A * t
-ans = 1
-
-for i in range(1, 1000):
-    if p >= B * t:
-        break
-    ans += 1
-    p += ((t * A) // (2**i))
-
-if p >= B * t:
-    print(ans)
-else:
+if 2 * A <= B:
     print(-1)
+    exit()
+
+ans = 0
+
+while (2 * A - B) * (2**ans) < 2 * A:
+    ans += 1
+
+print(ans)
