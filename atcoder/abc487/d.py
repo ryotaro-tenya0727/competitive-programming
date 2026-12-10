@@ -44,36 +44,39 @@ def ilist():
 
 
 N, M = imap()
-S = [tuple(map(int, input().split())) for _ in range(N)]
-T = {tuple(map(int, input().split())) for _ in range(M)}
 
-# Sの両端
-sr_min, sc_min = min(S)
-sr_max, sc_max = max(S)
+S = set()
+T = []
 
-# Tの両端
-tr_min, tc_min = min(T)
-tr_max, tc_max = max(T)
+for i in range(N):
+    S.add(tuple(imap()))
 
-# 1回目：最小の座標を合わせる
-dr1 = tr_min - sr_min
-dc1 = tc_min - sc_min
+for i in range(M):
+    T.append(tuple(imap()))
 
-# 2回目：最大の座標を合わせる
-dr2 = tr_max - sr_max
-dc2 = tc_max - sc_max
+S = sorted(S)
+T.sort()
 
-# スタンプを2回押す
-painted = set()
+rsmin, csmin = min(S)
+rsmax, csmax = max(S)
 
-for r, c in S:
-    painted.add((r + dr1, c + dc1))
-    painted.add((r + dr2, c + dc2))
+rtmin, ctmin = min(T)
+rtmax, ctmax = max(T)
 
-# 塗ったマスと目標が完全に一致するか
-if painted == T:
+diffminr, diffminc = (rtmin - rsmin, ctmin - csmin)
+diffmaxr, diffmaxc = (rtmax - rsmax, ctmax - csmax)
+
+news = set()
+
+for s in S:
+    news.add((s[0] + diffminr, s[1] + diffminc))
+
+for s in S:
+    news.add((s[0] + diffmaxr, s[1] + diffmaxc))
+
+if T == sorted(news):
     print(2)
-    print(dr1, dc1)
-    print(dr2, dc2)
+    print(diffminr, diffminc)
+    print(diffmaxr, diffmaxc)
 else:
     print(-1)
