@@ -46,26 +46,27 @@ def ilist():
 L, R, D, U = imap()
 
 ans = 0
+# x固定 縦方向を数える
 
-# 縦方向の黒い点
 for i in range(L, R + 1):
     if i == 0 or i % 2 != 0:
         continue
 
-    d = max(D, -abs(i) + 1)
-    u = min(U, abs(i) - 1)
-    ans += max(0, u - d + 1)
+    top = min(abs(i) - 1, U)
+    bottom = max(D, -abs(i) + 1)
+    ans += max(0, top - bottom + 1)
 
-# 横方向の黒い点
-for j in range(D, U + 1):
-    if j == 0 or j % 2 != 0:
+# y固定
+
+for i in range(D, U + 1):
+    if i == 0 or i % 2 != 0:
         continue
+    t = abs(i)
+    right = min(R, t)
+    left = max(L, -t)
 
-    l = max(L, -abs(j))
-    r = min(R, abs(j))
-    ans += max(0, r - l + 1)
+    ans += max(0, right - left + 1)
 
-# 中心の黒い点
 if L <= 0 <= R and D <= 0 <= U:
     ans += 1
 

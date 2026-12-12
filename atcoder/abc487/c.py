@@ -48,7 +48,7 @@ A = [ilist() for i in range(N)]
 
 dq = deque()
 dq.append((0, 0, 1))
-reached = [[defaultdict(lambda: False) for i in range(N)] for i in range(N)]
+reached = [[False] * N for i in range(N)]
 while dq:
     x, y, cnt = dq.popleft()
 
@@ -61,7 +61,7 @@ while dq:
 
         if not (0 <= nx <= N - 1 and 0 <= ny <= N - 1):
             continue
-        if reached[nx][ny][N * x + y]:
+        if reached[nx][ny]:
             continue
 
         if cnt % 2 == 1:
@@ -70,7 +70,7 @@ while dq:
         else:
             if not (A[nx][ny] > A[x][y]):
                 continue
-        reached[nx][ny][N * x + y] = True
+        reached[nx][ny] = True
 
         dq.append((nx, ny, cnt + 1))
 
