@@ -1,13 +1,13 @@
 # ライブラリ
 # https://github.com/ryotaro-tenya0727/competitive-programming
-# import sys
+import sys
 
-# sys.setrecursionlimit(10**7)
+sys.setrecursionlimit(10**7)
 
-# from collections import deque
+from collections import deque
 # from functools import cmp_to_key
-# from collections import defaultdict
-# from bisect import bisect_left, bisect_right
+from collections import defaultdict
+from bisect import bisect_left, bisect_right
 # import math
 # import itertools
 # import heapq
@@ -20,18 +20,19 @@
 # from atcoder.segtree import SegTree
 
 # from atcoder.fenwicktree import FenwickTree
-# from copy import copy, deepcopy
-# import heapq
+from copy import copy, deepcopy
+# from heapq import heappush, heappop, heappush, heapify
 
-# dr = [
-#     (0, -1),
-#     (-1, 0),
-#     (0, 1),
-#     (1, 0),
-# ]
+dr = [
+    (0, -1),
+    (-1, 0),
+    (0, 1),
+    (1, 0),
+]
 
-# def input():
-#     return sys.stdin.readline().strip()
+
+def input():
+    return sys.stdin.readline().strip()
 
 
 def imap():
@@ -42,23 +43,27 @@ def ilist():
     return list(map(int, input().split()))
 
 
-N, M, P = imap()
+N, Q = imap()
+A = ilist()
 
-ar = []
+dp = [[0 for i in range(N + 5)] for i in range(38)]
+for i in range(1, N + 1):
+    dp[0][i] = A[i - 1]
 
-for i in range(N):
-    ar.append([i for i in range(1, M + 1)])
+for i in range(1, 35):
+    for j in range(1, N + 1):
 
-for i in range(P):
-    i, j = imap()
-    i -= 1
-    j -= 1
-    ar[i][j] += 1
+        dp[i][j] = dp[i - 1][dp[i - 1][j]]
 
-5 7 5 1
-1 1
-2 3
-2 5
-4 3
-5 7
-2 1 6
+for i in range(Q):
+    X, Y = imap()
+
+    now = X
+
+    cur = 0
+
+    for j in range(34):
+        if (Y // (2**j)) % 2 == 1:
+            now = dp[j][now]
+
+    print(now)
