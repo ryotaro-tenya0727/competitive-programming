@@ -43,24 +43,22 @@ def ilist():
     return list(map(int, input().split()))
 
 
-s = set()
 N, Q = imap()
 L = []
 R = []
-for i in range(N):
+
+for _ in range(N):
     l, r = imap()
     L.append(l)
-    R.append(r - 1)
+    R.append(r)
 
 L.sort()
 R.sort()
 
-for i in range(Q):
-    ans = 0
+for _ in range(Q):
     s, e = imap()
-    e -= 1
 
-    st = bisect_left(R, s)
-    et = bisect_right(L, e)
+    left = bisect_left(R, s + 1)
+    right = N - bisect_left(L, e)
 
-    print(st + N - et)
+    print(left + right)
