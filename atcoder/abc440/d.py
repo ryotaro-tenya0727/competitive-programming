@@ -44,5 +44,20 @@ def ilist():
 
 
 N, Q = imap()
-A = ilist()
-A.sort()
+A = sorted(ilist())
+
+# A[i]より小さい有効な整数の個数
+valid_cnt = [A[i] - 1 - i for i in range(N)]
+
+for _ in range(Q):
+    X, Y = imap()
+
+    # Xより小さい有効な整数の個数
+    cnt = X - 1 - bisect_left(A, X)
+
+    k = cnt + Y
+
+    # 飛ばす必要がある整数の個数
+    skip_cnt = bisect_left(valid_cnt, k)
+
+    print(k + skip_cnt)
