@@ -58,6 +58,9 @@ for _ in range(Q):
     k = cnt + Y
 
     # 飛ばす必要がある整数の個数
-    skip_cnt = bisect_left(valid_cnt, k)
+    skip_i = bisect_left(valid_cnt, k)
 
-    print(k + skip_cnt)
+    if skip_i == 0:
+        print(k)
+    else:
+        print(A[skip_i - 1] + k - valid_cnt[skip_i - 1])
