@@ -41,3 +41,25 @@ def imap():
 
 def ilist():
     return list(map(int, input().split()))
+
+
+N, M = imap()
+A = ilist()
+
+B = ilist()
+A.sort()
+SA = [0]
+
+for i in range(N):
+    SA.append(SA[-1] + A[i])
+
+B.sort()
+ans = 0
+for i in range(M):
+    t = bisect_left(A, B[i])
+
+    ans += ((SA[-1] - SA[t]) - B[i] * (N - t)) % 998244353
+
+    ans += (B[i] * t - SA[t]) % 998244353
+
+print(ans % 998244353)
