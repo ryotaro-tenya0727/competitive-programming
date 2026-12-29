@@ -45,29 +45,20 @@ def ilist():
 
 W = int(input())
 S = [list(input()) for i in range(2)]
-P = []
-now = 0
-ans = 0
-for i in range(W):
-    if S[0][i] == "#" and S[1][i] == "#":
-        continue
+dp = [[0 for i in range(3)] for i in range(W + 1)]
 
-#         if i < W - 1 and S[now][i + 1] == "#":
-#             now ^= 1
-#         continue
-#     if S[now][i] == ".":
-#         ans += 1
+INF = -10**15
+dp[0][0] = 0
+dp[0][1] = INF
+dp[0][2] = INF
 
-#         now ^= 1
+for i in range(1, W + 1):
+    dp[i][0] = max(dp[i - 1])
 
-# mnow = 1
-# ans2 = 0
-# for i in range(W):
-#     if S[0][i] == "#" and S[1][i] == "#":
-#         if i < W - 1 and S[mnow][i + 1] == "#":
-#             mnow ^= 1
-#         continue
-#     if S[mnow][i] == ".":
-#         ans2 += 1
+    if S[0][i - 1] == ".":
+        dp[i][1] = max(dp[i - 1][0] + 1, dp[i - 1][2] + 1)
+    if S[1][i - 1] == ".":
 
-#         mnow ^= 1
+        dp[i][2] = max(dp[i - 1][0] + 1, dp[i - 1][1] + 1)
+
+print(max(dp[W]))

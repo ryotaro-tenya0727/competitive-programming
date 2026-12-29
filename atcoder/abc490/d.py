@@ -54,40 +54,42 @@ for i in range(M):
     u -= 1
     v -= 1
     c -= 1
-    g[u].append((v, P[c]))
-    g[v].append((u, P[c]))
-    print("P", P)
-    print("c", c, "P[c - 1]", P[c - 1])
+    g[u].append((v, c))
+    g[v].append((u, c))
 
-anscnt = [0] * N
+p = []
 
+for i in range(1 << 8):
+    sump = 0
+    for j in range(8):
+        if (i >> j) & 1:
+            sump += P[j]
 
-def dijkstra(graph: Sequence[Sequence[tuple[int, int]]],
-             start: int) -> list[int]:
-    inf = 10**30
-    distance = [inf] * len(graph)
-    distance[start] = 0
-    queue = [(0, start, 0)]
+    if sump <= Y:
+        p.append(i)
 
-    while queue:
-        current_distance, vertex, cnt = heapq.heappop(queue)
-        anscnt[vertex] = cnt
-        if current_distance != distance[vertex]:
-            continue
+ans = 10**15
+for fp in p:
+    re = [False for i in range(N)]
 
-        for next_vertex, weight in graph[vertex]:
-            next_distance = current_distance + weight
-            if next_distance >= distance[next_vertex]:
+    dq = deque()
+
+    dq.append((0, 0))
+    re[0] = True
+    while dq:
+        now, cnt = dq.popleft()
+
+        if now == N - 1:
+            ans = min(ans, cnt)
+
+        for v, c in g[now]:
+            if not ((fp >> c) & 1):
+                continue
+            if re[v]:
                 continue
 
-            if next_distance > Y:
-                continue
-            distance[next_vertex] = next_distance
-            heapq.heappush(queue, (next_distance, next_vertex, cnt + 1))
+            re[v] = True
 
-    return distance
+            dq.append((v, cnt + 1))
 
-
-d = dijkstra(g, 0)
-print(d)
-print(anscnt[N - 1] if anscnt[N - 1] != 10**30 else -1)
+print(-1 if ans == 10**15 else ans)
