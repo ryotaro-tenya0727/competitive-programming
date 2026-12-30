@@ -43,10 +43,6 @@ def ilist():
     return list(map(int, input().split()))
 
 
-N = int(input())
-clouds = [[0 for i in range(2010)] for i in range(2010)]
-
-
 def imos_add_2d(A, u, l, d, r, x=1):
     A[u][l] += x
     A[u][r + 1] -= x
@@ -66,33 +62,29 @@ def build_cumsum_2d(A, H, W):
             A[i][j] += A[i - 1][j]
 
 
-K = []
-for i in range(N):
-    u, d, l, r = imap()
-    K.append((u, l, d, r))
-
-    imos_add_2d(clouds, u, l, d, r)
-zerocnt = 0
-
-build_cumsum_2d(clouds, 2000, 2000)
-
-for i in range(1, 2001):
-    for j in range(1, 2001):
-        if clouds[i][j] == 0:
-            zerocnt += 1
-
-for i in range(1, 2001):
-    for j in range(1, 2001):
-        if clouds[i][j] != 1:
-            clouds[i][j] = 0
-
-build_cumsum_2d(clouds, 2000, 2000)
-
-
+# 長方形の区間和
 def rect_sum_2d(A, u, l, d, r):
     return A[d][r] - A[u - 1][r] - A[d][l - 1] + A[u - 1][l - 1]
 
 
-for k in K:
-    u, l, d, r = k
-    print(zerocnt + rect_sum_2d(clouds, u, l, d, r))
+N = int(input())
+clouds = [[0] * (2010) for i in range(2010)]
+k = []
+for i in range(N):
+    u, d, l, r = imap()
+
+    imos_add_2d(clouds, u, l, d, r)
+    k.append((u, l, d, r))
+build_cumsum_2d(clouds, 2000, 2000)
+zcnt = 0
+for i in range(1, 2001):
+    for j in range(1, 2001):
+        if clouds[i][j] == 0:
+            zcnt += 1
+
+        if clouds[i][j] != 1:
+            clouds[i][j] = 0
+build_cumsum_2d(clouds, 2000, 2000)
+
+for u, l, d, r in k:
+    print(zcnt + rect_sum_2d(clouds, u, l, d, r))

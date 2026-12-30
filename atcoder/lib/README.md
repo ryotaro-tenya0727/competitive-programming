@@ -48,12 +48,12 @@ assert list(contiguous_slices([1, 2, 3])) == [
 ]
 ```
 
-## 最短経路: `shortest_path.py`
+## 最短経路: `dijkstra.py`
 
 非負重みの有向グラフに対するダイクストラ法。`graph[v]` に `(行き先, 重み)` を並べ、始点を渡す。距離が更新された頂点をヒープに入れ、古い距離の要素は取り出した時点で飛ばす。到達不能な頂点の距離は `10**30`。計算量はおおむね O((V+E) log V)。無向辺は両方向に追加する。
 
 ```python
-from lib.shortest_path import dijkstra
+from lib.dijkstra import dijkstra
 
 graph = [[(1, 2), (2, 5)], [(2, 1)], []]
 assert dijkstra(graph, 0) == [0, 2, 3]
