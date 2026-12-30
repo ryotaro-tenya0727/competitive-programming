@@ -41,3 +41,37 @@ def imap():
 
 def ilist():
     return list(map(int, input().split()))
+
+
+N, M = imap()
+g = [[] for i in range(N)]
+
+for i in range(M):
+    x, y = imap()
+    x -= 1
+    y -= 1
+    g[y].append(x)
+Q = int(input())
+st = set()
+for i in range(Q):
+    n, v = imap()
+    v -= 1
+    if n == 1:
+
+        if v in st:
+            continue
+        dq = deque([v])
+        st.add(v)
+        while dq:
+            now = dq.popleft()
+            for t in g[now]:
+                if t in st:
+                    continue
+                st.add(t)
+                dq.append(t)
+    else:
+
+        if v in st:
+            print("Yes")
+        else:
+            print("No")
