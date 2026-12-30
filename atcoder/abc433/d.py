@@ -44,13 +44,14 @@ def ilist():
 N, M = imap()
 A = ilist()
 cnt = [defaultdict(int) for i in range(13)]
+
 for i in range(N):
-    for k in range(1, 12):
-        cnt[k][(-A[i] * 10**k) % M] += 1
+    for j in range(1, 12):
+        cnt[j][(A[i] * 10**j) % M] += 1
 
 ans = 0
 
 for i in range(N):
-    ans += cnt[len(str(A[i]))][A[i] % M]
+    ans += cnt[len(str(A[i]))][-A[i] % M]
 
 print(ans)
