@@ -41,3 +41,47 @@ def imap():
 
 def ilist():
     return list(map(int, input().split()))
+
+
+H, W = imap()
+S = [input() for _ in range(H)]
+str_list = defaultdict(list)
+re = [[False] * W for _ in range(H)]
+
+for i in range(H):
+    for j in range(W):
+        if S[i][j].islower():
+            str_list[S[i][j]].append((i, j))
+
+dq = deque([(0, 0, 0)])
+re[0][0] = True
+
+while dq:
+    x, y, cnt = dq.popleft()
+
+    if x == H - 1 and y == W - 1:
+        print(cnt)
+        exit()
+
+    for dx, dy in dr:
+        nx, ny = x + dx, y + dy
+
+        if not (0 <= nx < H and 0 <= ny < W):
+            continue
+        if re[nx][ny] or S[nx][ny] == "#":
+            continue
+
+        dq.append((nx, ny, cnt + 1))
+        re[nx][ny] = True
+
+    if S[x][y].islower():
+        for warpx, warpy in str_list[S[x][y]]:
+            if re[warpx][warpy]:
+                continue
+
+            dq.append((warpx, warpy, cnt + 1))
+            re[warpx][warpy] = True
+
+        str_list[S[x][y]].clear()
+
+print(-1)
