@@ -45,26 +45,27 @@ def ilist():
 
 N = int(input())
 sumw = 0
-body = 0
-factors = []
+sumbody = 0
+H = []
+B = []
 W = []
 for i in range(N):
     w, h, b = imap()
-    body += b
-    factors.append((h, b))
     sumw += w
+    sumbody += b
     W.append(w)
+    H.append(h)
+    B.append(b)
 
-dp = [0] * (sumw // 2 + 1)
+dp = [[0] * (sumw // 2 + 1) for i in range(N + 1)]
 
-for i in range(N):
-
-    ndp = copy(dp)
-    h, b = factors[i]
+for i in range(1, N + 1):
     for j in range(1, sumw // 2 + 1):
 
-        if j - W[i] >= 0:
-            ndp[j] = max(ndp[j], dp[j - W[i]] + h - b)
-    dp = ndp
+        if j - W[i - 1] >= 0:
+            dp[i][j] = max(dp[i - 1][j - W[i - 1]] + H[i - 1] - B[i - 1],
+                           dp[i][j])
 
-print(dp[-1] + body)
+        dp[i][j] = max(dp[i][j], dp[i - 1][j])
+
+print(sumbody + dp[N][sumw // 2])
