@@ -60,13 +60,13 @@ for x in X[1:]:
         neighbors.append(sl[t])
 
     d[x] = min(abs(x - y) for y in neighbors)
+    ans += d[x]
 
     for y in neighbors:
         ans -= d[y]
         d[y] = min(d[y], abs(x - y))
         ans += d[y]
 
-    ans += d[x]
     sl.add(x)
 
     print(ans)
