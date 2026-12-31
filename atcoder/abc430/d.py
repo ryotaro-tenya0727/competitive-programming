@@ -61,11 +61,7 @@ for x in X[1:]:
         d[y] = min(abs(x - y), d[y])
         ans += d[y]
 
-        if x in d:
-            d[x] = min(abs(x - y), d[x])
-        else:
-            d[x] = abs(x - y)
-
+    d[x] = min(abs(x - y) for y in nes)
     ans += d[x]
     print(ans)
     sl.add(x)
