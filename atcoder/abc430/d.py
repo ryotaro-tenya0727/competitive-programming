@@ -45,33 +45,28 @@ def ilist():
 
 N = int(input())
 X = ilist()
-sl = SortedList()
-sl.add(0)
-sl.add(-10**20)
-sl.add(10**20)
-ans = 0
 
-for i in range(N):
-    sl.add(X[i])
-    if i == 0:
-        ans += abs(X[i] - sl[1]) * 2
+sl = SortedList([0, X[0]])
+d = {0: X[0], X[0]: X[0]}
 
-    else:
-        t = sl.index(X[i])
+ans = 2 * X[0]
+print(ans)
 
-        if t == len(sl) - 2:
-            ans += (sl[-2] - sl[-3])
-            if sl[-2] - sl[-3] < sl[-3] - sl[-4]:
-                ans += (sl[-2] - sl[-3])
-                ans -= (sl[-3] - sl[-4])
+for x in X[1:]:
+    t = sl.bisect_left(x)
 
-        else:
-            ans -= min(sl[t + 2] - sl[t + 1], sl[t + 1] - sl[t - 1])
-            ans += min(sl[t + 2] - sl[t + 1], sl[t + 1] - sl[t])
-            ans -= min(sl[t + 1] - sl[t - 1], sl[t - 1] - sl[t - 2])
-            ans += min(sl[t] - sl[t - 1], sl[t - 1] - sl[t - 2])
-            ans += min(sl[t] - sl[t - 1], sl[t + 1] - sl[t])
-            # ans += sl[t] - sl[t - 1]
-            # ans += sl[t + 1] - sl[t]
-            # ans -= sl[t + 1] - sl[t - 1]
+    neighbors = [sl[t - 1]]
+    if t < len(sl):
+        neighbors.append(sl[t])
+
+    d[x] = min(abs(x - y) for y in neighbors)
+
+    for y in neighbors:
+        ans -= d[y]
+        d[y] = min(d[y], abs(x - y))
+        ans += d[y]
+
+    ans += d[x]
+    sl.add(x)
+
     print(ans)
