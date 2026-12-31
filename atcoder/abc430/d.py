@@ -45,28 +45,27 @@ def ilist():
 
 N = int(input())
 X = ilist()
-
-sl = SortedList([0, X[0]])
+sl = SortedList()
+sl.add(0)
+sl.add(X[0])
 d = {0: X[0], X[0]: X[0]}
-
 ans = 2 * X[0]
 print(ans)
-
 for x in X[1:]:
-    t = sl.bisect_left(x)
 
-    neighbors = [sl[t - 1]]
-    if t < len(sl):
-        neighbors.append(sl[t])
+    t = bisect_left(sl, x)
 
-    d[x] = min(abs(x - y) for y in neighbors)
-    ans += d[x]
-
-    for y in neighbors:
+    nes = sl[t - 1:t + 1]
+    for y in nes:
         ans -= d[y]
-        d[y] = min(d[y], abs(x - y))
+        d[y] = min(abs(x - y), d[y])
         ans += d[y]
 
-    sl.add(x)
+        if x in d:
+            d[x] = min(abs(x - y), d[x])
+        else:
+            d[x] = abs(x - y)
 
+    ans += d[x]
     print(ans)
+    sl.add(x)
