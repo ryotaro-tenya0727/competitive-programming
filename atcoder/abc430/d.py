@@ -16,7 +16,7 @@ from bisect import bisect_left, bisect_right
 # import math
 # from atcoder.dsu import DSU
 # from functools import cache
-# from sortedcontainers import SortedSet, SortedList, SortedDict
+from sortedcontainers import SortedSet, SortedList, SortedDict
 # from atcoder.segtree import SegTree
 
 # from atcoder.fenwicktree import FenwickTree
@@ -41,3 +41,37 @@ def imap():
 
 def ilist():
     return list(map(int, input().split()))
+
+
+N = int(input())
+X = ilist()
+sl = SortedList()
+sl.add(0)
+sl.add(-10**20)
+sl.add(10**20)
+ans = 0
+
+for i in range(N):
+    sl.add(X[i])
+    if i == 0:
+        ans += abs(X[i] - sl[1]) * 2
+
+    else:
+        t = sl.index(X[i])
+
+        if t == len(sl) - 2:
+            ans += (sl[-2] - sl[-3])
+            if sl[-2] - sl[-3] < sl[-3] - sl[-4]:
+                ans += (sl[-2] - sl[-3])
+                ans -= (sl[-3] - sl[-4])
+
+        else:
+            ans -= min(sl[t + 2] - sl[t + 1], sl[t + 1] - sl[t - 1])
+            ans += min(sl[t + 2] - sl[t + 1], sl[t + 1] - sl[t])
+            ans -= min(sl[t + 1] - sl[t - 1], sl[t - 1] - sl[t - 2])
+            ans += min(sl[t] - sl[t - 1], sl[t - 1] - sl[t - 2])
+            ans += min(sl[t] - sl[t - 1], sl[t + 1] - sl[t])
+            # ans += sl[t] - sl[t - 1]
+            # ans += sl[t + 1] - sl[t]
+            # ans -= sl[t + 1] - sl[t - 1]
+    print(ans)
