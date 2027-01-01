@@ -8,7 +8,7 @@ from collections import deque
 # from functools import cmp_to_key
 from collections import defaultdict
 from bisect import bisect_left, bisect_right
-# import math
+import math
 # import itertools
 # import heapq
 
@@ -41,3 +41,24 @@ def imap():
 
 def ilist():
     return list(map(int, input().split()))
+
+
+T = int(input())
+for i in range(T):
+    ans = 0
+    c, d = imap()
+    cur = c + 1
+    end = c + d
+
+    while cur <= end:
+        k = len(str(cur))
+        right = 10**k - 1
+
+        if right > end:
+            right = end
+
+        p = c * 10**k
+        ans += math.isqrt(p + right) - math.isqrt(p + cur - 1)
+        cur = right + 1
+
+    print(ans)
