@@ -52,18 +52,18 @@ cnt = Counter(A)
 sc = sorted(cnt)
 lc = len(sc)
 
-counts = [cnt[a] for a in sc] * 3
-sc = sc + [a + M for a in sc] + [a + 2 * M for a in sc]
+acnt = [cnt[s] for s in sc] * 3
+asc = sc + [s + M for s in sc] + [s + 2 * M for s in sc]
 
-ans = total = 0
 right = lc
-
+total = 0
+ans = 0
 for left in range(lc, 2 * lc):
     while total < C:
-        total += counts[right]
+        total += acnt[right]
         right += 1
 
-    ans += (sc[left] - sc[left - 1]) * total
-    total -= counts[left]
+    ans += (asc[left] - asc[left - 1]) * total
+    total -= acnt[left]
 
 print(ans)
