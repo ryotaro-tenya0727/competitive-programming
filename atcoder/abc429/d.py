@@ -21,6 +21,8 @@ from bisect import bisect_left, bisect_right
 
 # from atcoder.fenwicktree import FenwickTree
 from copy import copy, deepcopy
+from collections import Counter
+
 # from heapq import heappush, heappop, heappush, heapify
 
 dr = [
@@ -41,3 +43,27 @@ def imap():
 
 def ilist():
     return list(map(int, input().split()))
+
+
+N, M, C = imap()
+A = ilist()
+
+cnt = Counter(A)
+sc = sorted(cnt)
+lc = len(sc)
+
+counts = [cnt[a] for a in sc] * 3
+sc = sc + [a + M for a in sc] + [a + 2 * M for a in sc]
+
+ans = total = 0
+right = lc
+
+for left in range(lc, 2 * lc):
+    while total < C:
+        total += counts[right]
+        right += 1
+
+    ans += (sc[left] - sc[left - 1]) * total
+    total -= counts[left]
+
+print(ans)
