@@ -41,3 +41,34 @@ def imap():
 
 def ilist():
     return list(map(int, input().split()))
+
+
+from itertools import groupby
+from typing import Iterable, TypeVar
+
+T = TypeVar("T")
+
+
+# 文字列や数列の連続する同じ値を (値, 個数) に圧縮する。
+# 例: run_length_encode("aaabb") == [("a", 3), ("b", 2)]。
+# 離れた位置の同じ値はまとめない。
+def run_length_encode(values: Iterable[T]) -> list[tuple[T, int]]:
+    return [(value, len(list(group))) for value, group in groupby(values)]
+
+
+T = int(input())
+
+for i in range(T):
+    N = int(input())
+    S = [int(v) for v in list(input())]
+    rle = run_length_encode(S)
+    cnt = defaultdict(int)
+    for k, v in rle:
+        cnt[k] += v
+
+    ans = 10**15
+    for k, v in rle:
+        pcnt = copy(cnt)
+        pcnt[k] -= v
+        ans = min(ans, 2 * pcnt[k] + pcnt[k ^ 1])
+    print(ans)
