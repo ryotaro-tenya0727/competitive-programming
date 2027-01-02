@@ -41,3 +41,33 @@ def imap():
 
 def ilist():
     return list(map(int, input().split()))
+
+
+T = int(input())
+
+for i in range(T):
+    N, M, K = imap()
+    S = list(input())
+
+    g = [[] for i in range(N)]
+
+    for i in range(M):
+        u, v = imap()
+        u -= 1
+        v -= 1
+        g[u].append(v)
+    dp = [[False] * N for i in range(2 * K + 1)]
+    for i in range(N):
+        dp[2 * K][i] = True if S[i] == "A" else False
+
+    for i in range(2 * K - 1, -1, -1):
+        for j in range(N):
+
+            for v in g[j]:
+                if not dp[i + 1][v]:
+                    dp[i][j] = True
+                    break
+    if dp[0][0]:
+        print("Alice")
+    else:
+        print("Bob")
